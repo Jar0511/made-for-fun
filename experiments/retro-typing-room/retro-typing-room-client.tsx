@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import type { ExperimentMeta } from "@/lib/experiments/types";
 
 type RetroTypingRoomClientProps = {
@@ -11,11 +11,37 @@ type RetroTypingRoomClientProps = {
 const prompt =
   "THE ROOM HUMS QUIETLY. YOUR FINGERS WAKE THE KEYS. EVERY SENTENCE BECOMES A LITTLE LIGHT INSIDE THE SCREEN.";
 
+const typingAudioSources = [
+  "/audio/1.wav",
+  "/audio/2.wav",
+  "/audio/3.wav",
+  "/audio/4.wav",
+  "/audio/5.wav",
+  "/audio/6.wav",
+];
+
 export function RetroTypingRoomClient({
   meta,
 }: RetroTypingRoomClientProps) {
   const [input, setInput] = useState("");
   const [startedAt, setStartedAt] = useState<number | null>(null);
+  const audioPoolRef = useRef<HTMLAudioElement[]>([]);
+
+  useEffect(() => {
+    audioPoolRef.current = typingAudioSources.map((source) => {
+      const audio = new Audio(source);
+      audio.preload = "auto";
+      return audio;
+    });
+
+    return () => {
+      audioPoolRef.current.forEach((audio) => {
+        audio.pause();
+        audio.src = "";
+      });
+      audioPoolRef.current = [];
+    };
+  }, []);
 
   const stats = useMemo(() => {
     const typedChars = input.length;
@@ -32,6 +58,20 @@ export function RetroTypingRoomClient({
       complete: typedChars >= prompt.length && input === prompt,
     };
   }, [input, startedAt]);
+
+  const playRandomTypingSound = () => {
+    const audioPool = audioPoolRef.current;
+
+    if (audioPool.length === 0) {
+      return;
+    }
+
+    const audio = audioPool[Math.floor(Math.random() * audioPool.length)];
+    audio.currentTime = 0;
+    void audio.play().catch(() => {
+      // Ignore autoplay-related rejections; the next keypress will retry.
+    });
+  };
 
   return (
     <main className="relative min-h-screen overflow-hidden bg-[#07110d] px-5 py-6 text-[#d9ffe8] md:px-8 md:py-8">
@@ -112,11 +152,17 @@ export function RetroTypingRoomClient({
                 id="typing-room-input"
                 value={input}
                 onChange={(event) => {
-                  if (startedAt === null && event.target.value.length > 0) {
+                  const nextValue = event.target.value.toUpperCase().slice(0, prompt.length);
+
+                  if (startedAt === null && nextValue.length > 0) {
                     setStartedAt(Date.now());
                   }
 
-                  setInput(event.target.value.toUpperCase().slice(0, prompt.length));
+                  if (nextValue.length > input.length) {
+                    playRandomTypingSound();
+                  }
+
+                  setInput(nextValue);
                 }}
                 placeholder="START TYPING..."
                 className="min-h-44 w-full resize-none rounded-[1.5rem] border border-[#8ef5cb]/15 bg-[#020b07] p-4 font-mono text-sm tracking-[0.2em] text-[#d7ffe6] outline-none transition placeholder:text-[#446654] focus:border-[#8ef5cb]/40 focus:shadow-[0_0_0_1px_rgba(142,245,203,0.2)]"
