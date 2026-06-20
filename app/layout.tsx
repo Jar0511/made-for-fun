@@ -11,6 +11,12 @@ const pretendard = localFont({
   display: "swap",
 });
 
+const dungGeunMo = localFont({
+  src: "../public/fonts/DungGeunMo.woff2",
+  variable: "--font-retro-mono",
+  display: "swap",
+});
+
 export const metadata: Metadata = {
   title: {
     default: siteConfig.name,
@@ -32,7 +38,7 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en">
-      <body className={pretendard.variable}>{children}</body>
+      <body className={`${pretendard.variable} ${dungGeunMo.variable}`}>{children}</body>
     </html>
   );
 }
