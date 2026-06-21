@@ -22,6 +22,30 @@ const typingAudioSources = [
 ];
 
 const themeStorageKey = "retro-typing-room-theme";
+const mintMobileAsciiTitle = [
+  "██████╗ ███████╗████████╗██████╗  ██████╗ ",
+  "██╔══██╗██╔════╝╚══██╔══╝██╔══██╗██╔═══██╗",
+  "██████╔╝█████╗     ██║   ██████╔╝██║   ██║",
+  "██╔══██╗██╔══╝     ██║   ██╔══██╗██║   ██║",
+  "██║  ██║███████╗   ██║   ██║  ██║╚██████╔╝",
+  "╚═╝  ╚═╝╚══════╝   ╚═╝   ╚═╝  ╚═╝ ╚═════╝ ",
+  "",
+  "  ████████╗██╗   ██╗██████╗ ██╗███╗   ██╗ ██████╗ ",
+  "  ╚══██╔══╝╚██╗ ██╔╝██╔══██╗██║████╗  ██║██╔════╝ ",
+  "     ██║    ╚████╔╝ ██████╔╝██║██╔██╗ ██║██║  ███╗",
+  "     ██║     ╚██╔╝  ██╔═══╝ ██║██║╚██╗██║██║   ██║",
+  "     ██║      ██║   ██║     ██║██║ ╚████║╚██████╔╝",
+  "     ╚═╝      ╚═╝   ╚═╝     ╚═╝╚═╝  ╚═══╝ ╚═════╝ ",
+];
+const mintAsciiTitle = [
+  "██████╗ ███████╗████████╗██████╗  ██████╗     ████████╗██╗   ██╗██████╗ ██╗███╗   ██╗ ██████╗ ",
+  "██╔══██╗██╔════╝╚══██╔══╝██╔══██╗██╔═══██╗    ╚══██╔══╝╚██╗ ██╔╝██╔══██╗██║████╗  ██║██╔════╝ ",
+  "██████╔╝█████╗     ██║   ██████╔╝██║   ██║       ██║    ╚████╔╝ ██████╔╝██║██╔██╗ ██║██║  ███╗",
+  "██╔══██╗██╔══╝     ██║   ██╔══██╗██║   ██║       ██║     ╚██╔╝  ██╔═══╝ ██║██║╚██╗██║██║   ██║",
+  "██║  ██║███████╗   ██║   ██║  ██║╚██████╔╝       ██║      ██║   ██║     ██║██║ ╚████║╚██████╔╝",
+  "╚═╝  ╚═╝╚══════╝   ╚═╝   ╚═╝  ╚═╝ ╚═════╝        ╚═╝      ╚═╝   ╚═╝     ╚═╝╚═╝  ╚═══╝ ╚═════╝ ",
+  "                                                                                              ",
+];
 
 const themeOptions = [
   {
@@ -32,8 +56,8 @@ const themeOptions = [
       "--typing-page-shell": "#08130f",
       "--typing-panel-bg": "rgba(0, 0, 0, 0.25)",
       "--typing-panel-strong": "#0b1712",
-      "--typing-panel-border": "rgba(142, 245, 203, 0.15)",
-      "--typing-panel-border-strong": "rgba(137, 244, 197, 0.2)",
+      "--typing-panel-border": "rgba(142, 245, 203, 0.24)",
+      "--typing-panel-border-strong": "rgba(137, 244, 197, 0.34)",
       "--typing-text": "#d9ffe8",
       "--typing-text-soft": "#c8ffde",
       "--typing-text-muted": "#9ecab0",
@@ -51,66 +75,6 @@ const themeOptions = [
       "--typing-glow-primary": "rgba(88, 255, 163, 0.22)",
       "--typing-glow-secondary": "rgba(75, 188, 255, 0.1)",
       "--typing-scanline": "rgba(190, 255, 220, 0.08)",
-      "--typing-shell-shadow": "0 0 80px rgba(0, 0, 0, 0.45)",
-    },
-  },
-  {
-    id: "amber",
-    label: "Amber DOS",
-    vars: {
-      "--typing-page-bg": "#140d05",
-      "--typing-page-shell": "#181006",
-      "--typing-panel-bg": "rgba(20, 10, 0, 0.34)",
-      "--typing-panel-strong": "#1f1407",
-      "--typing-panel-border": "rgba(255, 188, 92, 0.18)",
-      "--typing-panel-border-strong": "rgba(255, 188, 92, 0.24)",
-      "--typing-text": "#ffe4b6",
-      "--typing-text-soft": "#ffdba4",
-      "--typing-text-muted": "#d2ae73",
-      "--typing-accent": "#ffbc5c",
-      "--typing-accent-muted": "#e5a446",
-      "--typing-prompt-bg": "#1a1005",
-      "--typing-prompt-shadow": "rgba(255, 182, 70, 0.06)",
-      "--typing-prompt-pending": "#8f7147",
-      "--typing-prompt-correct": "#ffd079",
-      "--typing-prompt-wrong-bg": "#4e2117",
-      "--typing-prompt-wrong-text": "#ffc0a6",
-      "--typing-input-bg": "#120b03",
-      "--typing-placeholder": "#87633d",
-      "--typing-focus-ring": "rgba(255, 188, 92, 0.24)",
-      "--typing-glow-primary": "rgba(255, 166, 59, 0.22)",
-      "--typing-glow-secondary": "rgba(255, 220, 140, 0.08)",
-      "--typing-scanline": "rgba(255, 214, 149, 0.08)",
-      "--typing-shell-shadow": "0 0 80px rgba(0, 0, 0, 0.45)",
-    },
-  },
-  {
-    id: "ice",
-    label: "Ice Terminal",
-    vars: {
-      "--typing-page-bg": "#071019",
-      "--typing-page-shell": "#0a1620",
-      "--typing-panel-bg": "rgba(3, 10, 20, 0.34)",
-      "--typing-panel-strong": "#0d1822",
-      "--typing-panel-border": "rgba(114, 228, 255, 0.16)",
-      "--typing-panel-border-strong": "rgba(114, 228, 255, 0.22)",
-      "--typing-text": "#ddf7ff",
-      "--typing-text-soft": "#c7f0ff",
-      "--typing-text-muted": "#98c6d4",
-      "--typing-accent": "#72e4ff",
-      "--typing-accent-muted": "#63c4df",
-      "--typing-prompt-bg": "#07131c",
-      "--typing-prompt-shadow": "rgba(114, 228, 255, 0.05)",
-      "--typing-prompt-pending": "#5d8190",
-      "--typing-prompt-correct": "#8cecff",
-      "--typing-prompt-wrong-bg": "#2d213e",
-      "--typing-prompt-wrong-text": "#ffcbf4",
-      "--typing-input-bg": "#040c14",
-      "--typing-placeholder": "#4c6a79",
-      "--typing-focus-ring": "rgba(114, 228, 255, 0.2)",
-      "--typing-glow-primary": "rgba(114, 228, 255, 0.2)",
-      "--typing-glow-secondary": "rgba(111, 138, 255, 0.1)",
-      "--typing-scanline": "rgba(199, 245, 255, 0.08)",
       "--typing-shell-shadow": "0 0 80px rgba(0, 0, 0, 0.45)",
     },
   },
@@ -231,7 +195,7 @@ export function RetroTypingRoomClient({
 
   return (
     <main
-      className="relative min-h-screen overflow-hidden bg-[var(--typing-page-bg)] px-5 py-6 text-[var(--typing-text)] md:px-8 md:py-8"
+      className="relative min-h-screen overflow-hidden bg-(--typing-page-bg) px-5 py-6 text-(--typing-text) md:px-8 md:py-8"
       style={themeStyle}
     >
       {isPaperTheme ? (
@@ -255,7 +219,7 @@ export function RetroTypingRoomClient({
           </div>
 
           <div className="relative mx-auto flex min-h-[calc(100vh-3rem)] w-full max-w-4xl flex-col gap-6">
-            <header className="flex flex-wrap items-start justify-between gap-4 border border-[var(--typing-panel-border-strong)] bg-[rgba(255,248,249,0.7)] px-4 py-3">
+            <header className="flex flex-wrap items-start justify-between gap-4 border border-(--typing-panel-border-strong) bg-[rgba(255,248,249,0.7)] px-4 py-3">
               <ThemePicker
                 activeThemeId={activeThemeId}
                 isPaperTheme={isPaperTheme}
@@ -263,13 +227,13 @@ export function RetroTypingRoomClient({
               />
               <Link
                 href="/experiments"
-                className="border border-[var(--typing-panel-border-strong)] px-3 py-2 text-xs uppercase tracking-[0.18em] text-[var(--typing-text-soft)] transition hover:bg-[rgba(255,255,255,0.4)]"
+                className="border border-(--typing-panel-border-strong) px-3 py-2 text-xs uppercase tracking-[0.18em] text-(--typing-text-soft) transition hover:bg-[rgba(255,255,255,0.4)]"
               >
                 Back to archive
               </Link>
             </header>
 
-            <section className="relative border-2 border-[var(--typing-panel-border-strong)] bg-[var(--typing-page-shell)] px-6 py-8 md:px-10 md:py-10">
+            <section className="relative border-2 border-(--typing-panel-border-strong) bg-(--typing-page-shell) px-6 py-8 md:px-10 md:py-10">
               <div className="absolute left-6 top-0 h-7 w-16 -translate-y-1/2 rotate-[-4deg] bg-[rgba(255,244,196,0.75)] mix-blend-multiply" />
               <div className="absolute right-10 top-0 h-7 w-20 -translate-y-1/2 rotate-[6deg] bg-[rgba(255,244,196,0.68)] mix-blend-multiply" />
               <div className="pointer-events-none absolute bottom-0 left-[68%] top-0 w-px bg-[rgba(32,123,79,0.08)]" />
@@ -284,11 +248,11 @@ export function RetroTypingRoomClient({
                 }}
               />
               <div className="relative">
-                <div className="retro-mono text-[0.72rem] uppercase tracking-[0.28em] text-[var(--typing-accent-muted)]">
+                <div className="retro-mono text-[0.72rem] uppercase tracking-[0.28em] text-(--typing-accent-muted)">
                   Experiment / Typing room
                 </div>
                 <h1
-                  className="retro-mono mt-5 text-4xl uppercase leading-[0.95] tracking-[0.08em] text-[var(--typing-text)] md:text-6xl"
+                  className="retro-mono mt-5 text-4xl uppercase leading-[0.95] tracking-[0.08em] text-(--typing-text) md:text-6xl"
                   style={{
                     textShadow:
                       "2px 2px 0 rgba(197,90,116,0.22), -1px -1px 0 rgba(255,255,255,0.45)",
@@ -297,18 +261,18 @@ export function RetroTypingRoomClient({
                   <span className="block">Retro</span>
                   <span className="mt-2 block">Typing Room</span>
                 </h1>
-                <div className="retro-mono mt-4 max-w-md text-[0.72rem] uppercase leading-6 tracking-[0.24em] text-[var(--typing-text-muted)]">
+                <div className="retro-mono mt-4 max-w-md text-[0.72rem] uppercase leading-6 tracking-[0.24em] text-(--typing-text-muted)">
                   Mechanical typing study issued on soft stock for evening practice circulation.
                 </div>
 
                 <PosterDivider />
 
                 <div>
-                  <div className="retro-mono text-sm uppercase tracking-[0.32em] text-[var(--typing-accent-muted)]">
+                  <div className="retro-mono text-sm uppercase tracking-[0.32em] text-(--typing-accent-muted)">
                     Prompt
                   </div>
-                  <div className="mt-4 border border-[var(--typing-panel-border-strong)] bg-[var(--typing-prompt-bg)] px-4 py-4 md:px-5 md:py-5">
-                    <p className="retro-mono text-base leading-8 text-[var(--typing-text)] md:text-lg">
+                  <div className="mt-4 border border-(--typing-panel-border-strong) bg-(--typing-prompt-bg) px-4 py-4 md:px-5 md:py-5">
+                    <p className="retro-mono text-base leading-8 text-(--typing-text) md:text-lg">
                       {Array.from(prompt).map((char, index) => {
                         const typed = input[index];
                         const isCorrect = typed === char;
@@ -319,10 +283,10 @@ export function RetroTypingRoomClient({
                             key={`${char}-${index}`}
                             className={
                               isWrong
-                                ? "bg-[var(--typing-prompt-wrong-bg)] text-[var(--typing-prompt-wrong-text)]"
+                                ? "bg-(--typing-prompt-wrong-bg) text-(--typing-prompt-wrong-text)"
                                 : isCorrect
-                                  ? "text-[var(--typing-prompt-correct)]"
-                                  : "text-[var(--typing-prompt-pending)]"
+                                  ? "text-(--typing-prompt-correct)"
+                                  : "text-(--typing-prompt-pending)"
                             }
                           >
                             {char}
@@ -336,7 +300,7 @@ export function RetroTypingRoomClient({
                 <PosterDivider />
 
                 <div>
-                  <div className="retro-mono text-sm uppercase tracking-[0.32em] text-[var(--typing-accent-muted)]">
+                  <div className="retro-mono text-sm uppercase tracking-[0.32em] text-(--typing-accent-muted)">
                     Input
                   </div>
                   <textarea
@@ -356,7 +320,7 @@ export function RetroTypingRoomClient({
                       setInput(nextValue);
                     }}
                     placeholder="START TYPING..."
-                    className="retro-mono mt-4 min-h-48 w-full resize-none border border-[var(--typing-panel-border-strong)] bg-[var(--typing-input-bg)] px-4 py-4 text-base tracking-[0.1em] text-[var(--typing-text)] outline-none transition placeholder:text-[var(--typing-placeholder)] focus:border-[var(--typing-accent)] focus:shadow-[0_0_0_1px_var(--typing-focus-ring)] md:px-5 md:py-5 md:text-lg"
+                    className="retro-mono mt-4 min-h-48 w-full resize-none border border-(--typing-panel-border-strong) bg-(--typing-input-bg) px-4 py-4 text-base tracking-[0.1em] text-(--typing-text) outline-none transition placeholder:text-(--typing-placeholder) focus:border-(--typing-accent) focus:shadow-[0_0_0_1px_var(--typing-focus-ring)] md:px-5 md:py-5 md:text-lg"
                     spellCheck={false}
                     autoCapitalize="characters"
                   />
@@ -366,7 +330,7 @@ export function RetroTypingRoomClient({
 
                 <div className="grid gap-8 md:grid-cols-[minmax(0,1fr)_220px]">
                   <div
-                    className="retro-mono space-y-3 text-[1.6rem] uppercase leading-none tracking-[0.14em] text-[var(--typing-text)] md:text-[2rem]"
+                    className="retro-mono space-y-3 text-[1.6rem] uppercase leading-none tracking-[0.14em] text-(--typing-text) md:text-[2rem]"
                     style={{ textShadow: "1px 1px 0 rgba(197,90,116,0.16)" }}
                   >
                     <div>{posterWpm} WPM</div>
@@ -375,12 +339,12 @@ export function RetroTypingRoomClient({
                   </div>
 
                   <div className="flex flex-col items-start gap-6 self-end">
-                    <div className="retro-mono text-sm uppercase leading-7 tracking-[0.22em] text-[var(--typing-accent-muted)]">
+                    <div className="retro-mono text-sm uppercase leading-7 tracking-[0.22em] text-(--typing-accent-muted)">
                       <div>Experiment No.03</div>
                       <div>Printed for internal use</div>
                       <div>Est.1987</div>
                     </div>
-                    <div className="retro-mono rotate-[-4deg] border border-[var(--typing-panel-border-strong)] px-3 py-2 text-[0.72rem] uppercase tracking-[0.24em] text-[var(--typing-accent)]">
+                    <div className="retro-mono rotate-[-4deg] border border-(--typing-panel-border-strong) px-3 py-2 text-[0.72rem] uppercase tracking-[0.24em] text-(--typing-accent)">
                       Proofed / Internal
                     </div>
                   </div>
@@ -400,45 +364,57 @@ export function RetroTypingRoomClient({
           />
           <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_top,var(--typing-glow-primary),transparent_35%),radial-gradient(circle_at_bottom,var(--typing-glow-secondary),transparent_30%)]" />
 
-          <div className="relative mx-auto flex min-h-[calc(100vh-3rem)] w-full max-w-6xl flex-col gap-6 rounded-[2rem] border border-[var(--typing-panel-border-strong)] bg-[var(--typing-page-shell)] p-5 shadow-[var(--typing-shell-shadow)] backdrop-blur md:p-8">
-            <header className="flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
-              <div>
-                <p className="text-xs uppercase tracking-[0.35em] text-[var(--typing-accent)]">
-                  Experiment / Typing room
-                </p>
-                <h1 className="mt-3 text-3xl font-semibold tracking-tight md:text-5xl">
-                  {meta.title}
-                </h1>
-                <p className="mt-3 max-w-2xl text-sm leading-7 text-[var(--typing-text-muted)] md:text-base">
-                  A mood study for a low-lit practice terminal. Type the line below and watch the room
-                  wake up a little.
-                </p>
+          <div className="relative mx-auto flex min-h-[calc(100vh-3rem)] w-full max-w-6xl flex-col gap-6 md:px-2">
+            <header className="flex flex-col gap-4 border-b border-dashed border-(--typing-panel-border-strong) pb-5">
+              <div className="retro-mono text-xs uppercase tracking-[0.28em] text-(--typing-accent-muted)">
+                archive://experiments/retro-typing-room
               </div>
-
-              <div className="flex flex-wrap items-center justify-end gap-3">
-                <ThemePicker
-                  activeThemeId={activeThemeId}
-                  isPaperTheme={isPaperTheme}
-                  onThemeChange={setActiveThemeId}
-                />
-                <Link
-                  href="/experiments"
-                  className="rounded-full border border-[var(--typing-panel-border)] px-4 py-2 text-sm text-[var(--typing-text-soft)] transition hover:bg-[var(--typing-panel-bg)]"
-                >
-                  Back to archive
-                </Link>
+              <pre className="retro-mono overflow-x-auto text-[0.8rem] leading-3 text-(--typing-text) md:hidden">
+                {mintMobileAsciiTitle.join("\n")}
+              </pre>
+              <pre className="hidden retro-mono overflow-x-auto text-[0.8rem] leading-4 text-(--typing-text) md:block">
+                {mintAsciiTitle.join("\n")}
+              </pre>
+              <div className="retro-mono text-xs uppercase tracking-[0.18em] text-(--typing-text-muted)">
+                low-lit practice terminal // internal build // sound-enabled
               </div>
+              <ThemePicker
+                activeThemeId={activeThemeId}
+                isPaperTheme={isPaperTheme}
+                onThemeChange={setActiveThemeId}
+              />
+              <Link
+                href="/experiments"
+                className="retro-mono self-start text-sm uppercase tracking-[0.14em] text-(--typing-text-soft) transition hover:text-(--typing-text)"
+              >
+                ▶ back to archive
+              </Link>
             </header>
 
-            <section className="grid gap-6 lg:grid-cols-[minmax(0,1fr)_320px]">
-              <div className="rounded-[1.75rem] border border-[var(--typing-panel-border)] bg-[var(--typing-panel-bg)] p-5 md:p-6">
-                <div className="flex items-center justify-between text-xs uppercase tracking-[0.25em] text-[var(--typing-accent-muted)]">
-                  <span>Prompt</span>
-                  <span>{Math.round(stats.progress)}% complete</span>
+            <section className="flex flex-1 flex-col gap-5">
+              <div className="overflow-x-auto border-y border-dashed border-(--typing-panel-border) py-4">
+                <div className="retro-mono min-w-[720px] text-sm uppercase tracking-[0.12em] text-(--typing-text) md:text-base">
+                  <div className="grid grid-cols-[1.2fr_1fr_1fr_1.2fr] gap-4 border-b border-dashed border-(--typing-panel-border) pb-3 text-(--typing-accent-muted)">
+                    <span>WPM</span>
+                    <span>ACC</span>
+                    <span>CHAR</span>
+                    <span>PROGRESS</span>
+                  </div>
+                  <div className="grid grid-cols-[1.2fr_1fr_1fr_1.2fr] gap-4 pt-3">
+                    <span>{posterWpm}</span>
+                    <span>{posterAccuracy}</span>
+                    <span>{posterChars.replace(" CHAR", "")}</span>
+                    <span>{`${Math.round(stats.progress)}%`}</span>
+                  </div>
                 </div>
+              </div>
 
-                <div className="mt-5 rounded-[1.5rem] border border-[var(--typing-panel-border)] bg-[var(--typing-prompt-bg)] p-5 shadow-[inset_0_0_35px_var(--typing-prompt-shadow)]">
-                  <p className="retro-mono text-base leading-8 text-[var(--typing-text)] md:text-lg">
+              <div className="border-t border-dashed border-(--typing-panel-border) pt-4">
+                <div className="retro-mono text-sm uppercase tracking-[0.16em] text-(--typing-accent-muted)">
+                  Prompt
+                </div>
+                <div className="mt-3">
+                  <p className="retro-mono text-base leading-8 text-(--typing-text) md:text-lg">
                     {Array.from(prompt).map((char, index) => {
                       const typed = input[index];
                       const isCorrect = typed === char;
@@ -449,10 +425,10 @@ export function RetroTypingRoomClient({
                           key={`${char}-${index}`}
                           className={
                             isWrong
-                              ? "bg-[var(--typing-prompt-wrong-bg)] text-[var(--typing-prompt-wrong-text)]"
+                              ? "bg-(--typing-prompt-wrong-bg) text-(--typing-prompt-wrong-text)"
                               : isCorrect
-                                ? "text-[var(--typing-prompt-correct)]"
-                                : "text-[var(--typing-prompt-pending)]"
+                                ? "text-(--typing-prompt-correct)"
+                                : "text-(--typing-prompt-pending)"
                           }
                         >
                           {char}
@@ -461,14 +437,13 @@ export function RetroTypingRoomClient({
                     })}
                   </p>
                 </div>
+              </div>
 
-                <div className="mt-5">
-                  <label
-                    htmlFor="typing-room-input"
-                    className="mb-3 block text-xs uppercase tracking-[0.25em] text-[var(--typing-accent-muted)]"
-                  >
-                    Input
-                  </label>
+              <div className="border-t border-dashed border-(--typing-panel-border) pt-4">
+                <div className="retro-mono text-sm uppercase tracking-[0.16em] text-(--typing-accent-muted)">
+                  Input
+                </div>
+                <div className="mt-3 border-b border-dashed border-(--typing-panel-border) pb-3">
                   <textarea
                     id="typing-room-input"
                     value={input}
@@ -486,46 +461,26 @@ export function RetroTypingRoomClient({
                       setInput(nextValue);
                     }}
                     placeholder="START TYPING..."
-                    className="retro-mono min-h-44 w-full resize-none rounded-[1.5rem] border border-[var(--typing-panel-border)] bg-[var(--typing-input-bg)] p-4 text-base tracking-[0.12em] text-[var(--typing-text)] outline-none transition placeholder:text-[var(--typing-placeholder)] focus:border-[var(--typing-accent)] focus:shadow-[0_0_0_1px_var(--typing-focus-ring)] md:text-lg"
+                    className="retro-mono min-h-48 w-full resize-none bg-transparent text-base tracking-[0.1em] text-(--typing-text) outline-none placeholder:text-(--typing-placeholder) md:text-lg"
                     spellCheck={false}
                     autoCapitalize="characters"
                   />
                 </div>
               </div>
 
-              <aside className="grid gap-4">
-                <div className="rounded-[1.75rem] border border-[var(--typing-panel-border)] bg-[var(--typing-panel-bg)] p-5">
-                  <p className="text-xs uppercase tracking-[0.25em] text-[var(--typing-accent-muted)]">Room metrics</p>
-                  <div className="mt-4 grid gap-3">
-                    <StatCard label="WPM" value={String(stats.wpm)} />
-                    <StatCard label="Accuracy" value={`${stats.accuracy}%`} />
-                    <StatCard label="Characters" value={`${input.length}/${prompt.length}`} />
-                  </div>
+              <div className="mt-auto flex flex-wrap items-center justify-between gap-3 border-t border-dashed border-(--typing-panel-border) pt-4">
+                <div className="retro-mono text-xs uppercase tracking-[0.16em] text-(--typing-text-muted)">
+                  tags: {meta.tags.join(" / ")}
                 </div>
+              </div>
 
-                <div className="rounded-[1.75rem] border border-[var(--typing-panel-border)] bg-[var(--typing-panel-bg)] p-5">
-                  <p className="text-xs uppercase tracking-[0.25em] text-[var(--typing-accent-muted)]">Tags</p>
-                  <div className="mt-4 flex flex-wrap gap-2">
-                    {meta.tags.map((tag) => (
-                      <span
-                        key={tag}
-                        className="rounded-full border border-[var(--typing-panel-border)] px-3 py-1 text-xs text-[var(--typing-text-muted)]"
-                      >
-                        {tag}
-                      </span>
-                    ))}
-                  </div>
-                </div>
-
-                <div className="rounded-[1.75rem] border border-[var(--typing-panel-border)] bg-[var(--typing-panel-strong)] p-5">
-                  <p className="text-xs uppercase tracking-[0.25em] text-[var(--typing-accent-muted)]">Status signal</p>
-                  <p className="mt-4 text-sm leading-7 text-[var(--typing-text-soft)]">
-                    {stats.complete
-                      ? "Perfect pass. The room glows a little brighter."
-                      : "Not meant to be a full typing app yet - just enough interaction to prove the structure can hold custom page logic."}
+              {stats.complete ? (
+                <div className="border-t border-dashed border-(--typing-panel-border) pt-4">
+                  <p className="retro-mono text-sm uppercase tracking-[0.18em] text-(--typing-accent)">
+                    status signal: perfect pass. the room glows a little brighter.
                   </p>
                 </div>
-              </aside>
+              ) : null}
             </section>
           </div>
         </>
@@ -548,7 +503,7 @@ function ThemePicker({
       className={
         isPaperTheme
           ? "flex flex-wrap items-center gap-2"
-          : "flex items-center gap-2 rounded-full border border-[var(--typing-panel-border)] bg-[var(--typing-panel-bg)] px-2 py-2"
+          : "flex flex-col items-start gap-1"
       }
     >
       {themeOptions.map((theme) => {
@@ -563,17 +518,17 @@ function ThemePicker({
               isPaperTheme
                 ? `border px-3 py-2 text-xs uppercase tracking-[0.18em] transition ${
                     isActive
-                      ? "border-[var(--typing-panel-border-strong)] bg-[var(--typing-accent)] text-[#fff7f0]"
-                      : "border-[var(--typing-panel-border)] text-[var(--typing-text-soft)] hover:bg-[rgba(255,255,255,0.35)]"
+                      ? "border-(--typing-panel-border-strong) bg-(--typing-accent) text-[#fff7f0]"
+                      : "border-(--typing-panel-border) text-(--typing-text-soft) hover:bg-[rgba(255,255,255,0.35)]"
                   }`
-                : `rounded-full px-3 py-2 text-xs uppercase tracking-[0.2em] transition ${
+                : `retro-mono bg-transparent px-0 py-0 text-sm uppercase tracking-[0.14em] transition ${
                     isActive
-                      ? "bg-[var(--typing-accent)] text-black"
-                      : "text-[var(--typing-text-soft)] hover:bg-[var(--typing-panel-strong)]"
+                      ? "text-(--typing-accent)"
+                      : "text-(--typing-text-soft) hover:text-(--typing-text)"
                   }`
             }
           >
-            {theme.label}
+            {isPaperTheme ? theme.label : `${isActive ? "> " : "  "}${theme.label}`}
           </button>
         );
       })}
@@ -582,20 +537,5 @@ function ThemePicker({
 }
 
 function PosterDivider() {
-  return <div className="my-8 h-px w-full bg-[var(--typing-panel-border-strong)]" />;
-}
-
-function StatCard({
-  label,
-  value,
-}: {
-  label: string;
-  value: string;
-}) {
-  return (
-    <div className="rounded-[1.25rem] border border-[var(--typing-panel-border)] bg-[var(--typing-page-bg)] p-4">
-      <div className="text-xs uppercase tracking-[0.25em] text-[var(--typing-accent-muted)]">{label}</div>
-      <div className="retro-mono mt-3 text-3xl text-[var(--typing-text)]">{value}</div>
-    </div>
-  );
+  return <div className="my-8 h-px w-full bg-(--typing-panel-border-strong)" />;
 }
