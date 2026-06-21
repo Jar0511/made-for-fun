@@ -270,6 +270,12 @@ export function RetroTypingRoomClient({
             </header>
 
             <section className="relative border-2 border-[var(--typing-panel-border-strong)] bg-[var(--typing-page-shell)] px-6 py-8 md:px-10 md:py-10">
+              <div className="absolute left-6 top-0 h-7 w-16 -translate-y-1/2 rotate-[-4deg] bg-[rgba(255,244,196,0.75)] mix-blend-multiply" />
+              <div className="absolute right-10 top-0 h-7 w-20 -translate-y-1/2 rotate-[6deg] bg-[rgba(255,244,196,0.68)] mix-blend-multiply" />
+              <div className="pointer-events-none absolute bottom-0 left-[68%] top-0 w-px bg-[rgba(32,123,79,0.08)]" />
+              <div className="pointer-events-none absolute right-3 top-24 -rotate-90 retro-mono text-[0.72rem] uppercase tracking-[0.34em] text-[rgba(32,123,79,0.55)]">
+                Issue 03 / Archive Copy
+              </div>
               <div
                 className="pointer-events-none absolute inset-0 opacity-35"
                 style={{
@@ -281,10 +287,19 @@ export function RetroTypingRoomClient({
                 <div className="retro-mono text-[0.72rem] uppercase tracking-[0.28em] text-[var(--typing-accent-muted)]">
                   Experiment / Typing room
                 </div>
-                <h1 className="retro-mono mt-5 text-4xl uppercase leading-[0.95] tracking-[0.08em] text-[var(--typing-text)] md:text-6xl">
+                <h1
+                  className="retro-mono mt-5 text-4xl uppercase leading-[0.95] tracking-[0.08em] text-[var(--typing-text)] md:text-6xl"
+                  style={{
+                    textShadow:
+                      "2px 2px 0 rgba(197,90,116,0.22), -1px -1px 0 rgba(255,255,255,0.45)",
+                  }}
+                >
                   <span className="block">Retro</span>
                   <span className="mt-2 block">Typing Room</span>
                 </h1>
+                <div className="retro-mono mt-4 max-w-md text-[0.72rem] uppercase leading-6 tracking-[0.24em] text-[var(--typing-text-muted)]">
+                  Mechanical typing study issued on soft stock for evening practice circulation.
+                </div>
 
                 <PosterDivider />
 
@@ -350,16 +365,24 @@ export function RetroTypingRoomClient({
                 <PosterDivider />
 
                 <div className="grid gap-8 md:grid-cols-[minmax(0,1fr)_220px]">
-                  <div className="retro-mono space-y-3 text-[1.6rem] uppercase leading-none tracking-[0.14em] text-[var(--typing-text)] md:text-[2rem]">
+                  <div
+                    className="retro-mono space-y-3 text-[1.6rem] uppercase leading-none tracking-[0.14em] text-[var(--typing-text)] md:text-[2rem]"
+                    style={{ textShadow: "1px 1px 0 rgba(197,90,116,0.16)" }}
+                  >
                     <div>{posterWpm} WPM</div>
                     <div>{posterAccuracy} ACC</div>
                     <div>{posterChars}</div>
                   </div>
 
-                  <div className="retro-mono self-end text-sm uppercase leading-7 tracking-[0.22em] text-[var(--typing-accent-muted)]">
-                    <div>Experiment No.03</div>
-                    <div>Printed for internal use</div>
-                    <div>Est.1987</div>
+                  <div className="flex flex-col items-start gap-6 self-end">
+                    <div className="retro-mono text-sm uppercase leading-7 tracking-[0.22em] text-[var(--typing-accent-muted)]">
+                      <div>Experiment No.03</div>
+                      <div>Printed for internal use</div>
+                      <div>Est.1987</div>
+                    </div>
+                    <div className="retro-mono rotate-[-4deg] border border-[var(--typing-panel-border-strong)] px-3 py-2 text-[0.72rem] uppercase tracking-[0.24em] text-[var(--typing-accent)]">
+                      Proofed / Internal
+                    </div>
                   </div>
                 </div>
               </div>
