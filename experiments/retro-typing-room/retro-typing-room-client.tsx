@@ -234,8 +234,8 @@ export function RetroTypingRoomClient({
             </header>
 
             <section className="relative border-2 border-(--typing-panel-border-strong) bg-(--typing-page-shell) px-6 py-8 md:px-10 md:py-10">
-              <div className="absolute left-6 top-0 h-7 w-16 -translate-y-1/2 rotate-[-4deg] bg-[rgba(255,244,196,0.75)] mix-blend-multiply" />
-              <div className="absolute right-10 top-0 h-7 w-20 -translate-y-1/2 rotate-[6deg] bg-[rgba(255,244,196,0.68)] mix-blend-multiply" />
+              <div className="absolute left-6 top-0 h-7 w-16 -translate-y-1/2 -rotate-4 bg-[rgba(255,244,196,0.75)] mix-blend-multiply" />
+              <div className="absolute right-10 top-0 h-7 w-20 -translate-y-1/2 rotate-6 bg-[rgba(255,244,196,0.68)] mix-blend-multiply" />
               <div className="pointer-events-none absolute bottom-0 left-[68%] top-0 w-px bg-[rgba(32,123,79,0.08)]" />
               <div className="pointer-events-none absolute right-3 top-24 -rotate-90 retro-mono text-[0.72rem] uppercase tracking-[0.34em] text-[rgba(32,123,79,0.55)]">
                 Issue 03 / Archive Copy
@@ -320,7 +320,7 @@ export function RetroTypingRoomClient({
                       setInput(nextValue);
                     }}
                     placeholder="START TYPING..."
-                    className="retro-mono mt-4 min-h-48 w-full resize-none border border-(--typing-panel-border-strong) bg-(--typing-input-bg) px-4 py-4 text-base tracking-[0.1em] text-(--typing-text) outline-none transition placeholder:text-(--typing-placeholder) focus:border-(--typing-accent) focus:shadow-[0_0_0_1px_var(--typing-focus-ring)] md:px-5 md:py-5 md:text-lg"
+                    className="retro-mono mt-4 min-h-48 w-full resize-none border border-(--typing-panel-border-strong) bg-(--typing-input-bg) px-4 py-4 text-base tracking-widest text-(--typing-text) outline-none transition placeholder:text-(--typing-placeholder) focus:border-(--typing-accent) focus:shadow-[0_0_0_1px_var(--typing-focus-ring)] md:px-5 md:py-5 md:text-lg"
                     spellCheck={false}
                     autoCapitalize="characters"
                   />
@@ -344,7 +344,7 @@ export function RetroTypingRoomClient({
                       <div>Printed for internal use</div>
                       <div>Est.1987</div>
                     </div>
-                    <div className="retro-mono rotate-[-4deg] border border-(--typing-panel-border-strong) px-3 py-2 text-[0.72rem] uppercase tracking-[0.24em] text-(--typing-accent)">
+                    <div className="retro-mono -rotate-4 border border-(--typing-panel-border-strong) px-3 py-2 text-[0.72rem] uppercase tracking-[0.24em] text-(--typing-accent)">
                       Proofed / Internal
                     </div>
                   </div>
@@ -393,7 +393,7 @@ export function RetroTypingRoomClient({
 
             <section className="flex flex-1 flex-col gap-5">
               <div className="overflow-x-auto border-y border-dashed border-(--typing-panel-border) py-4">
-                <div className="retro-mono min-w-[720px] text-sm uppercase tracking-[0.12em] text-(--typing-text) md:text-base">
+                <div className="retro-mono min-w-180 text-sm uppercase tracking-[0.12em] text-(--typing-text) md:text-base">
                   <div className="grid grid-cols-[1.2fr_1fr_1fr_1.2fr] gap-4 border-b border-dashed border-(--typing-panel-border) pb-3 text-(--typing-accent-muted)">
                     <span>WPM</span>
                     <span>ACC</span>
@@ -461,7 +461,7 @@ export function RetroTypingRoomClient({
                       setInput(nextValue);
                     }}
                     placeholder="START TYPING..."
-                    className="retro-mono min-h-48 w-full resize-none bg-transparent text-base tracking-[0.1em] text-(--typing-text) outline-none placeholder:text-(--typing-placeholder) md:text-lg"
+                    className="retro-mono min-h-48 w-full resize-none bg-transparent text-base tracking-widest text-(--typing-text) outline-none placeholder:text-(--typing-placeholder) md:text-lg"
                     spellCheck={false}
                     autoCapitalize="characters"
                   />
